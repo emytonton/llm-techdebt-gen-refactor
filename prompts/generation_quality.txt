@@ -1,0 +1,7 @@
+Implement the following Python class. Complete every method according to its docstring and keep the class name, method names and signatures unchanged.
+
+Write maintainable code: follow PEP 8, keep methods short and simple, avoid duplicated code, deep nesting, unused variables and other code smells, and prefer clear names.
+
+{skeleton}
+
+Return only the complete Python code of the class, including the import statements, inside a single ```python code block.
