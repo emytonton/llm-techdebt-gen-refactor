@@ -1,0 +1,7 @@
+Refactor the following Python class to improve its maintainability and reduce its technical debt: remove code smells, reduce complexity and duplication, and improve readability.
+
+The external behavior must not change: keep the class name, all public method names, their signatures and return values exactly as they are.
+
+{code}
+
+Return only the complete refactored Python code, including the import statements, inside a single ```python code block.
