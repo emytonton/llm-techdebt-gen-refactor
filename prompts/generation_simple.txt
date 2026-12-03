@@ -1,0 +1,5 @@
+Implement the following Python class. Complete every method according to its docstring and keep the class name, method names and signatures unchanged.
+
+{skeleton}
+
+Return only the complete Python code of the class, including the import statements, inside a single ```python code block.
