@@ -1,0 +1,9 @@
+numpy
+gensim
+beautifulsoup4
+nltk
+PyPDF2
+python-docx
+openpyxl
+reportlab
+Pillow
