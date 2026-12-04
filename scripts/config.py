@@ -21,7 +21,7 @@ RUNS = int(os.getenv("RUNS", "1"))
 
 MODELS = {
     "gpt": {
-        "model": os.getenv("OPENAI_MODEL", "openai/gpt-4o-mini"),
+        "model": os.getenv("OPENAI_MODEL", "nvidia/nemotron-3-ultra-550b-a55b"),
         "base_url": os.getenv("OPENAI_BASE_URL") or None,
         "api_key": os.getenv("OPENAI_API_KEY"),
     },

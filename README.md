@@ -46,7 +46,7 @@ scripts/                 todo o pipeline
 
 - Python 3.11 ou superior
 - Docker (para o SonarQube)
-- Chaves gratuitas do GitHub Models e do Google AI Studio
+- Chaves gratuitas da NVIDIA (build.nvidia.com) e do Google AI Studio
 
 ## Como reproduzir
 
@@ -64,14 +64,16 @@ Os três modelos usam a API compatível com OpenAI e rodam apenas em camadas gra
 
 | Slot | Modelo | Provedor | Cota gratuita |
 |------|--------|----------|---------------|
-| `gpt` | `openai/gpt-4o-mini` | GitHub Models | 15 req/min e 150 req/dia por conta |
+| `gpt` | `nvidia/nemotron-3-ultra-550b-a55b` (pesos abertos) | NVIDIA build.nvidia.com, acesso de teste gratuito | não publicada pela NVIDIA |
 | `gemini` | `gemini-3.5-flash-lite` | Google AI Studio, sem billing | 15 req/min e 500 req/dia |
 | `open` | `gemma-4-31b-it` (pesos abertos) | Google AI Studio, sem billing | 30 req/min, 16 mil tokens/min e 14.400 req/dia |
 
 Onde gerar cada chave:
 
-- `OPENAI_API_KEY`: token pessoal do GitHub (*Settings > Developer settings > Personal access tokens > Fine-grained tokens*) com a permissão *Models: Read-only*. O endpoint é `OPENAI_BASE_URL=https://models.github.ai/inference`.
+- `OPENAI_API_KEY`: chave gerada em https://build.nvidia.com, sem cartão. O endpoint é `OPENAI_BASE_URL=https://integrate.api.nvidia.com/v1`.
 - `GEMINI_API_KEY` e `OPEN_MODEL_API_KEY`: a mesma chave do Google AI Studio (https://aistudio.google.com/apikey), em um projeto sem billing ativado.
+
+O slot `gpt` mantém esse nome nos scripts e nas pastas de saída, mas usa o Nemotron 3 Ultra: o plano original era o GPT-4o-mini pelo GitHub Models, que foi desativado em 30 de julho de 2026.
 
 O estudo usa `RUNS=1` por causa das cotas diárias. Com temperatura 0, repetições produziriam respostas praticamente idênticas.
 
