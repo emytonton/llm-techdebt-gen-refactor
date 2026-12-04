@@ -14,7 +14,7 @@ _clients = {}
 def client_for(model_key):
     if model_key not in _clients:
         spec = MODELS[model_key]
-        _clients[model_key] = OpenAI(api_key=spec["api_key"], base_url=spec["base_url"])
+        _clients[model_key] = OpenAI(api_key=spec["api_key"], base_url=spec["base_url"], timeout=240)
     return _clients[model_key]
 
 
