@@ -6,6 +6,7 @@ from openai import OpenAI
 from config import MODELS, TEMPERATURE
 
 CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)
+THOUGHT = re.compile(r"<(think|thought)>.*?</\1>", re.DOTALL)
 
 _clients = {}
 
@@ -36,6 +37,7 @@ def complete(model_key, prompt, retries=6):
 
 
 def extract_code(text):
+    text = THOUGHT.sub("", text)
     blocks = CODE_BLOCK.findall(text)
     if not blocks:
         return text.strip() + "\n"
