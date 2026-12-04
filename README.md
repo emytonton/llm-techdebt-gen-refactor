@@ -46,7 +46,7 @@ scripts/                 todo o pipeline
 
 - Python 3.11 ou superior
 - Docker (para o SonarQube)
-- Chaves de API dos modelos avaliados, ou Ollama para o modelo aberto
+- Chaves gratuitas do GitHub Models e do Google AI Studio
 
 ## Como reproduzir
 
@@ -60,7 +60,22 @@ python scripts/setup_eval.py
 cp .env.example .env             # preencha as chaves e os nomes dos modelos
 ```
 
-Os três modelos usam a API compatível com OpenAI. O modelo aberto aponta por padrão para o Ollama (`ollama pull qwen2.5-coder:7b`). Para usar outro provedor compatível, como o DeepSeek, altere `OPEN_MODEL`, `OPEN_MODEL_BASE_URL` e `OPEN_MODEL_API_KEY` no `.env`.
+Os três modelos usam a API compatível com OpenAI e rodam apenas em camadas gratuitas, sem cobrança:
+
+| Slot | Modelo | Provedor | Cota gratuita |
+|------|--------|----------|---------------|
+| `gpt` | `openai/gpt-4o-mini` | GitHub Models | 15 req/min e 150 req/dia por conta |
+| `gemini` | `gemini-3.5-flash-lite` | Google AI Studio, sem billing | 15 req/min e 500 req/dia |
+| `open` | `gemma-4-31b-it` (pesos abertos) | Google AI Studio, sem billing | 30 req/min, 16 mil tokens/min e 14.400 req/dia |
+
+Onde gerar cada chave:
+
+- `OPENAI_API_KEY`: token pessoal do GitHub (*Settings > Developer settings > Personal access tokens > Fine-grained tokens*) com a permissão *Models: Read-only*. O endpoint é `OPENAI_BASE_URL=https://models.github.ai/inference`.
+- `GEMINI_API_KEY` e `OPEN_MODEL_API_KEY`: a mesma chave do Google AI Studio (https://aistudio.google.com/apikey), em um projeto sem billing ativado.
+
+O estudo usa `RUNS=1` por causa das cotas diárias. Com temperatura 0, repetições produziriam respostas praticamente idênticas.
+
+Se um modelo atingir a cota (erro 429 ou de cota diária), troque a chave correspondente no `.env` e rode o mesmo comando de novo: os scripts pulam o que já foi gerado.
 
 ### 2. Dataset e soluções de referência
 

@@ -17,23 +17,23 @@ ANALYSIS_DIR = ROOT / "analysis"
 RESULTS_DIR = ROOT / "results"
 
 TEMPERATURE = float(os.getenv("TEMPERATURE", "0"))
-RUNS = int(os.getenv("RUNS", "3"))
+RUNS = int(os.getenv("RUNS", "1"))
 
 MODELS = {
     "gpt": {
-        "model": os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
-        "base_url": None,
+        "model": os.getenv("OPENAI_MODEL", "openai/gpt-4o-mini"),
+        "base_url": os.getenv("OPENAI_BASE_URL") or None,
         "api_key": os.getenv("OPENAI_API_KEY"),
     },
     "gemini": {
-        "model": os.getenv("GEMINI_MODEL", "gemini-2.0-flash"),
+        "model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
         "api_key": os.getenv("GEMINI_API_KEY"),
     },
     "open": {
-        "model": os.getenv("OPEN_MODEL", "qwen2.5-coder:7b"),
-        "base_url": os.getenv("OPEN_MODEL_BASE_URL", "http://localhost:11434/v1"),
-        "api_key": os.getenv("OPEN_MODEL_API_KEY", "ollama"),
+        "model": os.getenv("OPEN_MODEL", "gemma-4-31b-it"),
+        "base_url": os.getenv("OPEN_MODEL_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+        "api_key": os.getenv("OPEN_MODEL_API_KEY"),
     },
 }
 
