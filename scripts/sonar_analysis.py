@@ -19,6 +19,7 @@ METRICS = [
     "ncloc", "sqale_index", "code_smells", "bugs", "cognitive_complexity",
     "complexity", "duplicated_lines", "duplicated_lines_density", "sqale_rating",
 ]
+BEST_VALUES = {**{metric: 0.0 for metric in METRICS}, "sqale_rating": 1.0}
 
 
 def api(path, **params):
@@ -67,7 +68,7 @@ def file_measures(project_key):
             metricKeys=",".join(METRICS), ps=500, p=page,
         )
         for component in data["components"]:
-            row = {"task_id": component["name"].removesuffix(".py")}
+            row = {"task_id": component["name"].removesuffix(".py"), **BEST_VALUES}
             row.update({m["metric"]: float(m["value"]) for m in component["measures"] if "value" in m})
             rows.append(row)
         if page * 500 >= data["paging"]["total"]:
