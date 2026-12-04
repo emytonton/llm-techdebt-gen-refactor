@@ -5,7 +5,7 @@ from openai import OpenAI
 
 from config import MODELS, TEMPERATURE
 
-CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL)
+CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)(?:```|\Z)", re.DOTALL)
 THOUGHT = re.compile(r"<(think|thought)>.*?</\1>", re.DOTALL)
 
 _clients = {}
