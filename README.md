@@ -100,6 +100,8 @@ python scripts/sonar_analysis.py
 
 Cada variante (referência, modelo, prompt, execução) vira um projeto no SonarQube. Resultados já analisados ficam em cache em `analysis/sonar/raw/`.
 
+Todos os projetos usam o perfil de qualidade Python embutido `Sonar way comprehensive`, que o script aplica a cada projeto antes da análise. O perfil padrão do SonarQube (`Sonar way core`) deixa de fora a maior parte das regras de manutenibilidade, como complexidade cognitiva e strings duplicadas. Para usar outro perfil, defina `SONAR_PYTHON_PROFILE` no `.env`.
+
 ### 6. Métricas do radon
 
 ```bash
