@@ -1,0 +1,126 @@
+```python
+from typing import List, Dict, TypedDict
+
+
+class JobDict(TypedDict):
+    job_title: str
+    company: str
+    requirements: List[str]
+
+
+class ResumeDict(TypedDict):
+    name: str
+    skills: List[str]
+    experience: str
+
+
+class JobMarketplace:
+    """
+    This is a class that provides functionalities to publish positions, remove positions, submit resumes, withdraw resumes, search for positions, and obtain candidate information.
+    """
+
+    def __init__(self) -> None:
+        self.job_listings: List[JobDict] = []
+        self.resumes: List[ResumeDict] = []
+
+    def post_job(self, job_title: str, company: str, requirements: List[str]) -> None:
+        """
+        This function is used to publish positions,and add the position information to the job_listings list.
+        :param job_title: The title of the position,str.
+        :param company: The company of the position,str.
+        :param requirements: The requirements of the position,list.
+        :return: None
+        >>> jobMarketplace = JobMarketplace()
+        >>> jobMarketplace.post_job("Software Engineer", "ABC Company", ['requirement1', 'requirement2'])
+        >>> jobMarketplace.job_listings
+        [{'job_title': 'Software Engineer', 'company': 'ABC Company', 'requirements': ['requirement1', 'requirement2']}]
+
+        """
+        job: JobDict = {
+            'job_title': job_title,
+            'company': company,
+            'requirements': requirements
+        }
+        self.job_listings.append(job)
+
+    def remove_job(self, job: JobDict) -> None:
+        """
+        This function is used to remove positions,and remove the position information from the job_listings list.
+        :param job: The position information to be removed,dict.
+        :return: None
+        >>> jobMarketplace = JobMarketplace()
+        >>> jobMarketplace.job_listings = [{"job_title": "Software Engineer", "company": "ABC Company", "requirements": ['requirement1', 'requirement2']}]
+        >>> jobMarketplace.remove_job(jobMarketplace.job_listings[0])
+        >>> jobMarketplace.job_listings
+        []
+
+        """
+        if job in self.job_listings:
+            self.job_listings.remove(job)
+
+    def submit_resume(self, name: str, skills: List[str], experience: str) -> None:
+        """
+        This function is used to submit resumes,and add the resume information to the resumes list.
+        :param name: The name of the resume,str.
+        :param skills: The skills of the resume,list.
+        :param experience: The experience of the resume,str.
+        :return: None
+        >>> jobMarketplace = JobMarketplace()
+        >>> jobMarketplace.submit_resume("Tom", ['skill1', 'skill2'], "experience")
+        >>> jobMarketplace.resumes
+        [{'name': 'Tom', 'skills': ['skill1', 'skill2'], 'experience': 'experience'}]
+
+        """
+        resume: ResumeDict = {
+            'name': name,
+            'skills': skills,
+            'experience': experience
+        }
+        self.resumes.append(resume)
+
+    def withdraw_resume(self, resume: ResumeDict) -> None:
+        """
+        This function is used to withdraw resumes,and remove the resume information from the resumes list.
+        :param resume: The resume information to be removed,dict.
+        :return: None
+        >>> jobMarketplace = JobMarketplace()
+        >>> jobMarketplace.resumes = [{"name": "Tom", "skills": ['skill1', 'skill2'], "experience": "experience"}]
+        >>> jobMarketplace.withdraw_resume(jobMarketplace.resumes[0])
+        >>> jobMarketplace.resumes
+        []
+
+        """
+        if resume in self.resumes:
+            self.resumes.remove(resume)
+
+    def search_jobs(self, criteria: str) -> List[JobDict]:
+        """
+        This function is used to search for positions,and return the position information that meets the requirements.
+        :param criteria: The requirements of the position,str.
+        :return: The position information that meets the requirements,list.
+        >>> jobMarketplace = JobMarketplace()
+        >>> jobMarketplace.job_listings = [{"job_title": "Software Engineer", "company": "ABC Company", "requirements": ['skill1', 'skill2']}]
+        >>> jobMarketplace.search_jobs("skill1")
+        [{'job_title': 'Software Engineer', 'company': 'ABC Company', 'requirements': ['skill1', 'skill2']}]
+
+        """
+        return [job for job in self.job_listings if criteria in job['requirements']]
+
+    def get_job_applicants(self, job: JobDict) -> List[ResumeDict]:
+        """
+        This function is used to obtain candidate information,and return the candidate information that meets the requirements by calling the matches_requirements function.
+        :param job: The position information,dict.
+        :return: The candidate information that meets the requirements,list.
+        >>> jobMarketplace = JobMarketplace()
+        >>> jobMarketplace.resumes = [{"name": "Tom", "skills": ['skill1', 'skill2'], "experience": "experience"}]
+        >>> jobMarketplace.job_listings = [{"job_title": "Software Engineer", "company": "ABC Company", "requirements": ['skill1', 'skill2']}]
+        >>> jobMarketplace.get_job_applicants(jobMarketplace.job_listings[0])
+        [{'name': 'Tom', 'skills': ['skill1', 'skill2'], 'experience': 'experience'}]
+
+        """
+        required_skills = set(job['requirements'])
+        return [
+            resume for resume in self.resumes
+            if required_skills.issubset(set(resume['skills']))
+        ]
+```
