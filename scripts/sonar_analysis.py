@@ -13,6 +13,7 @@ from variants import all_variants, variant_key
 HOST = os.getenv("SONAR_HOST_URL", "http://localhost:9000")
 SCANNER_HOST = os.getenv("SONAR_SCANNER_HOST_URL", "http://host.docker.internal:9000")
 TOKEN = os.getenv("SONAR_TOKEN", "")
+PROFILE = os.getenv("SONAR_PYTHON_PROFILE", "Sonar way comprehensive")
 SONAR_DIR = ANALYSIS_DIR / "sonar"
 RAW_DIR = SONAR_DIR / "raw"
 METRICS = [
@@ -28,7 +29,19 @@ def api(path, **params):
     return response.json()
 
 
+def post(path, **params):
+    response = requests.post(f"{HOST}{path}", params=params, auth=(TOKEN, ""), timeout=60)
+    response.raise_for_status()
+
+
+def provision(project_key):
+    if not api("/api/projects/search", projects=project_key)["components"]:
+        post("/api/projects/create", project=project_key, name=project_key)
+    post("/api/qualityprofiles/add_project", project=project_key, language="py", qualityProfile=PROFILE)
+
+
 def scan(project_key, path):
+    provision(project_key)
     command = [
         "docker", "run", "--rm", "--add-host=host.docker.internal:host-gateway",
         "-e", f"SONAR_HOST_URL={SCANNER_HOST}",
