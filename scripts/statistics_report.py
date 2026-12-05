@@ -6,9 +6,9 @@ import scikit_posthocs as sp
 from scipy.stats import kruskal
 
 from config import ANALYSIS_DIR, RESULTS_DIR
-from statistics_utils import cliffs_delta, magnitude, paired_test
+from statistics_utils import cliffs_delta, holm, magnitude, paired_test
 
-METRICS = ["td_density", "sqale_index", "code_smells", "cognitive_complexity", "duplicated_lines", "mi", "cc_mean"]
+METRICS = ["td_density", "sqale_index", "code_smells", "cognitive_complexity", "duplicated_lines", "mi", "mi_nodoc", "cc_mean"]
 TABLES_DIR = RESULTS_DIR / "tables"
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
@@ -42,7 +42,11 @@ def compare(metrics, treatment, control, label):
                 "wilcoxon_w": statistic, "p_value": p_value,
                 "cliffs_delta": delta, "effect": magnitude(delta),
             })
-    return pd.DataFrame(rows)
+    table = pd.DataFrame(rows)
+    if not table.empty:
+        # Holm correction within each family: one comparison, one model, all metrics.
+        table["p_holm"] = table.groupby("model")["p_value"].transform(lambda p: holm(p.values))
+    return table
 
 
 def between_models(metrics):

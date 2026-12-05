@@ -30,3 +30,16 @@ def paired_test(treatment, control):
         return float("nan"), float("nan")
     result = wilcoxon(treatment, control)
     return float(result.statistic), float(result.pvalue)
+
+
+def holm(p_values):
+    """Holm-Bonferroni adjusted p-values; NaN entries are left out and kept as NaN."""
+    p_values = np.asarray(p_values, dtype=float)
+    adjusted = np.full(p_values.shape, np.nan)
+    valid = np.flatnonzero(~np.isnan(p_values))
+    order = valid[np.argsort(p_values[valid])]
+    running = 0.0
+    for rank, index in enumerate(order):
+        running = max(running, (len(order) - rank) * p_values[index])
+        adjusted[index] = min(running, 1.0)
+    return adjusted

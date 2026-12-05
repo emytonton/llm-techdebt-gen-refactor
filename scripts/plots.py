@@ -9,6 +9,9 @@ from statistics_report import load
 
 FIGURES_DIR = RESULTS_DIR / "figures"
 COLORS = {"human": "#257de0", "gpt": "#f47230", "gemini": "#00b894", "open": "#f2a600"}
+# Display names for the figures: the "gpt" slot runs Nemotron 3 Ultra, not a GPT model.
+LABELS = {"human": "Humano", "gpt": "Nemotron 3\nUltra", "gemini": "Gemini 3.5\nFlash-Lite", "open": "Gemma 4\n31B"}
+SHORT = {"human": "Humano", "gpt": "Nemotron", "gemini": "Gemini", "open": "Gemma"}
 INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 
 plt.rcParams.update({
@@ -54,8 +57,8 @@ def plot_rq1(metrics):
     series = [per_task(metrics, "reference", "none", "human", "td_density")]
     series += [per_task(metrics, "generated", "simple", m, "td_density") for m in models]
     fig, ax = plt.subplots(figsize=(3.4, 2.6))
-    boxes(ax, series, ["human"] + models, [COLORS[m] for m in ["human"] + models])
-    ax.set_ylabel("TD density (min/LOC)")
+    boxes(ax, series, [LABELS[m] for m in ["human"] + models], [COLORS[m] for m in ["human"] + models])
+    ax.set_ylabel("Densidade de dívida (min/LOC)")
     save(fig, "rq1_td_density_generated_vs_human")
 
 
@@ -65,12 +68,12 @@ def plot_rq3(metrics):
     for model in models:
         for stage, hatch in (("generated", None), ("refactored", "///")):
             series.append(per_task(metrics, stage, "simple", model, "td_density"))
-            labels.append(f"{model}\n{'gen' if stage == 'generated' else 'ref'}")
+            labels.append(f"{SHORT[model]}\n{'gerado' if stage == 'generated' else 'refat.'}")
             colors.append(COLORS[model])
             hatches.append(hatch)
     fig, ax = plt.subplots(figsize=(3.4, 2.6))
     boxes(ax, series, labels, colors, hatches)
-    ax.set_ylabel("TD density (min/LOC)")
+    ax.set_ylabel("Densidade de dívida (min/LOC)")
     save(fig, "rq3_td_density_before_after_refactoring")
 
 
@@ -79,7 +82,8 @@ def plot_rq2(top=10):
     if not path.exists() or path.stat().st_size < 5:
         return
     smells = pd.read_csv(path)
-    generated = smells[(smells.stage == "generated") & (smells.prompt == "simple")]
+    # Both prompts and all models, the same aggregation as the QP2 table in SUMMARY.md.
+    generated = smells[smells.stage == "generated"]
     if generated.empty:
         return
     totals = generated.groupby(["rule", "rule_name"])["count"].sum().nlargest(top).iloc[::-1]
@@ -88,7 +92,7 @@ def plot_rq2(top=10):
     ax.barh(labels, totals.values, color=COLORS["human"], height=0.6)
     ax.grid(axis="x", color=GRID, linewidth=0.6)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("Occurrences in generated code")
+    ax.set_xlabel("Ocorrências no código gerado (dois prompts, todos os modelos)")
     for y, value in enumerate(totals.values):
         ax.text(value, y, f" {value}", va="center", color=INK, fontsize=8)
     save(fig, "rq2_top_code_smells")
