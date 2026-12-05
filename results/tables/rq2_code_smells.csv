@@ -1,0 +1,138 @@
+stage,prompt,model,rule,rule_name,count,share
+generated,quality,gemini,python:S117,Local variable and function parameter names should comply with a naming convention,14,0.27450980392156865
+generated,quality,gemini,python:S1186,Functions and methods should not be empty,8,0.1568627450980392
+generated,quality,gemini,python:S3776,Cognitive Complexity of functions should not be too high,8,0.1568627450980392
+generated,quality,gemini,python:S100,Method names should comply with a naming convention,6,0.11764705882352941
+generated,quality,gemini,python:S116,Field names should comply with a naming convention,4,0.0784313725490196
+generated,quality,gemini,python:S5886,Function return types should be consistent with their type hint,3,0.058823529411764705
+generated,quality,gemini,python:S1192,String literals should not be duplicated,2,0.0392156862745098
+generated,quality,gemini,python:S1144,Unused class-private methods should be removed,1,0.0196078431372549
+generated,quality,gemini,python:S125,Sections of code should not be commented out,1,0.0196078431372549
+generated,quality,gemini,python:S1854,Unused assignments should be removed,1,0.0196078431372549
+generated,quality,gemini,python:S7494,Comprehensions should be used instead of constructors around generator expressions,1,0.0196078431372549
+generated,quality,gemini,python:S8513,"""startswith"" and ""endswith"" calls should use tuples instead of multiple ""or"" operators",1,0.0196078431372549
+generated,quality,gemini,python:S8786,Regular expressions should not cause non-linear backtracking,1,0.0196078431372549
+generated,quality,gpt,python:S117,Local variable and function parameter names should comply with a naming convention,12,0.25
+generated,quality,gpt,python:S1186,Functions and methods should not be empty,7,0.14583333333333334
+generated,quality,gpt,python:S100,Method names should comply with a naming convention,6,0.125
+generated,quality,gpt,python:S116,Field names should comply with a naming convention,4,0.08333333333333333
+generated,quality,gpt,python:S3776,Cognitive Complexity of functions should not be too high,4,0.08333333333333333
+generated,quality,gpt,python:S5886,Function return types should be consistent with their type hint,4,0.08333333333333333
+generated,quality,gpt,python:S1192,String literals should not be duplicated,3,0.0625
+generated,quality,gpt,python:S5713,"A subclass should not be in the same ""except"" statement as a parent class",3,0.0625
+generated,quality,gpt,python:S6546,"Union type expressions should be preferred over ""typing.Union"" in type hints",2,0.041666666666666664
+generated,quality,gpt,python:S1066,"Mergeable ""if"" statements should be combined",1,0.020833333333333332
+generated,quality,gpt,python:S1172,Unused function parameters should be removed,1,0.020833333333333332
+generated,quality,gpt,python:S9409,"""list.extend()"" should be used instead of a for-loop with ""append()""",1,0.020833333333333332
+generated,quality,open,python:S117,Local variable and function parameter names should comply with a naming convention,14,0.2978723404255319
+generated,quality,open,python:S1186,Functions and methods should not be empty,8,0.1702127659574468
+generated,quality,open,python:S100,Method names should comply with a naming convention,6,0.1276595744680851
+generated,quality,open,python:S3776,Cognitive Complexity of functions should not be too high,6,0.1276595744680851
+generated,quality,open,python:S116,Field names should comply with a naming convention,4,0.0851063829787234
+generated,quality,open,python:S5713,"A subclass should not be in the same ""except"" statement as a parent class",4,0.0851063829787234
+generated,quality,open,python:S125,Sections of code should not be commented out,3,0.06382978723404255
+generated,quality,open,python:S1066,"Mergeable ""if"" statements should be combined",1,0.02127659574468085
+generated,quality,open,python:S6353,Regular expression quantifiers and character classes should be used concisely,1,0.02127659574468085
+generated,simple,gemini,python:S117,Local variable and function parameter names should comply with a naming convention,15,0.21739130434782608
+generated,simple,gemini,python:S3776,Cognitive Complexity of functions should not be too high,11,0.15942028985507245
+generated,simple,gemini,python:S1186,Functions and methods should not be empty,8,0.11594202898550725
+generated,simple,gemini,python:S100,Method names should comply with a naming convention,6,0.08695652173913043
+generated,simple,gemini,python:S1481,Unused local variables should be removed,6,0.08695652173913043
+generated,simple,gemini,python:S1192,String literals should not be duplicated,5,0.07246376811594203
+generated,simple,gemini,python:S5886,Function return types should be consistent with their type hint,5,0.07246376811594203
+generated,simple,gemini,python:S116,Field names should comply with a naming convention,4,0.057971014492753624
+generated,simple,gemini,python:S8786,Regular expressions should not cause non-linear backtracking,2,0.028985507246376812
+generated,simple,gemini,python:S1066,"Mergeable ""if"" statements should be combined",1,0.014492753623188406
+generated,simple,gemini,python:S125,Sections of code should not be commented out,1,0.014492753623188406
+generated,simple,gemini,python:S1854,Unused assignments should be removed,1,0.014492753623188406
+generated,simple,gemini,python:S5603,Unused scope-limited definitions should be removed,1,0.014492753623188406
+generated,simple,gemini,python:S7494,Comprehensions should be used instead of constructors around generator expressions,1,0.014492753623188406
+generated,simple,gemini,python:S8513,"""startswith"" and ""endswith"" calls should use tuples instead of multiple ""or"" operators",1,0.014492753623188406
+generated,simple,gemini,python:S9409,"""list.extend()"" should be used instead of a for-loop with ""append()""",1,0.014492753623188406
+generated,simple,gpt,python:S117,Local variable and function parameter names should comply with a naming convention,14,0.24561403508771928
+generated,simple,gpt,python:S3776,Cognitive Complexity of functions should not be too high,9,0.15789473684210525
+generated,simple,gpt,python:S1186,Functions and methods should not be empty,8,0.14035087719298245
+generated,simple,gpt,python:S100,Method names should comply with a naming convention,6,0.10526315789473684
+generated,simple,gpt,python:S5713,"A subclass should not be in the same ""except"" statement as a parent class",5,0.08771929824561403
+generated,simple,gpt,python:S116,Field names should comply with a naming convention,4,0.07017543859649122
+generated,simple,gpt,python:S5886,Function return types should be consistent with their type hint,4,0.07017543859649122
+generated,simple,gpt,python:S1066,"Mergeable ""if"" statements should be combined",1,0.017543859649122806
+generated,simple,gpt,python:S1192,String literals should not be duplicated,1,0.017543859649122806
+generated,simple,gpt,python:S125,Sections of code should not be commented out,1,0.017543859649122806
+generated,simple,gpt,python:S1481,Unused local variables should be removed,1,0.017543859649122806
+generated,simple,gpt,python:S1871,Two branches in a conditional structure should not have exactly the same implementation,1,0.017543859649122806
+generated,simple,gpt,python:S7508,Redundant collection functions should be avoided,1,0.017543859649122806
+generated,simple,gpt,python:S8513,"""startswith"" and ""endswith"" calls should use tuples instead of multiple ""or"" operators",1,0.017543859649122806
+generated,simple,open,python:S117,Local variable and function parameter names should comply with a naming convention,12,0.27906976744186046
+generated,simple,open,python:S1186,Functions and methods should not be empty,8,0.18604651162790697
+generated,simple,open,python:S100,Method names should comply with a naming convention,5,0.11627906976744186
+generated,simple,open,python:S3776,Cognitive Complexity of functions should not be too high,5,0.11627906976744186
+generated,simple,open,python:S5886,Function return types should be consistent with their type hint,4,0.09302325581395349
+generated,simple,open,python:S116,Field names should comply with a naming convention,3,0.06976744186046512
+generated,simple,open,python:S1066,"Mergeable ""if"" statements should be combined",1,0.023255813953488372
+generated,simple,open,python:S1192,String literals should not be duplicated,1,0.023255813953488372
+generated,simple,open,python:S125,Sections of code should not be commented out,1,0.023255813953488372
+generated,simple,open,python:S6353,Regular expression quantifiers and character classes should be used concisely,1,0.023255813953488372
+generated,simple,open,python:S8513,"""startswith"" and ""endswith"" calls should use tuples instead of multiple ""or"" operators",1,0.023255813953488372
+generated,simple,open,python:S9409,"""list.extend()"" should be used instead of a for-loop with ""append()""",1,0.023255813953488372
+refactored,simple,gemini,python:S117,Local variable and function parameter names should comply with a naming convention,14,0.3111111111111111
+refactored,simple,gemini,python:S100,Method names should comply with a naming convention,6,0.13333333333333333
+refactored,simple,gemini,python:S116,Field names should comply with a naming convention,4,0.08888888888888889
+refactored,simple,gemini,python:S3776,Cognitive Complexity of functions should not be too high,4,0.08888888888888889
+refactored,simple,gemini,python:S5886,Function return types should be consistent with their type hint,4,0.08888888888888889
+refactored,simple,gemini,python:S1192,String literals should not be duplicated,2,0.044444444444444446
+refactored,simple,gemini,python:S1845,Methods and field names should not differ only by capitalization,2,0.044444444444444446
+refactored,simple,gemini,python:S6546,"Union type expressions should be preferred over ""typing.Union"" in type hints",2,0.044444444444444446
+refactored,simple,gemini,python:S8786,Regular expressions should not cause non-linear backtracking,2,0.044444444444444446
+refactored,simple,gemini,python:S1186,Functions and methods should not be empty,1,0.022222222222222223
+refactored,simple,gemini,python:S125,Sections of code should not be commented out,1,0.022222222222222223
+refactored,simple,gemini,python:S1854,Unused assignments should be removed,1,0.022222222222222223
+refactored,simple,gemini,python:S5797,Constants should not be used as conditions,1,0.022222222222222223
+refactored,simple,gemini,python:S9152,Context manager generators should ensure cleanup runs,1,0.022222222222222223
+refactored,simple,gpt,python:S6546,"Union type expressions should be preferred over ""typing.Union"" in type hints",28,0.39436619718309857
+refactored,simple,gpt,python:S117,Local variable and function parameter names should comply with a naming convention,11,0.15492957746478872
+refactored,simple,gpt,python:S100,Method names should comply with a naming convention,6,0.08450704225352113
+refactored,simple,gpt,python:S8572,"""logging.exception()"" should be used instead of ""logging.error()"" in exception handlers",4,0.056338028169014086
+refactored,simple,gpt,python:S116,Field names should comply with a naming convention,3,0.04225352112676056
+refactored,simple,gpt,python:S1186,Functions and methods should not be empty,3,0.04225352112676056
+refactored,simple,gpt,python:S3776,Cognitive Complexity of functions should not be too high,3,0.04225352112676056
+refactored,simple,gpt,python:S5713,"A subclass should not be in the same ""except"" statement as a parent class",3,0.04225352112676056
+refactored,simple,gpt,python:S125,Sections of code should not be commented out,2,0.028169014084507043
+refactored,simple,gpt,python:S5890,Values assigned to variables should match their type annotations,2,0.028169014084507043
+refactored,simple,gpt,python:S1172,Unused function parameters should be removed,1,0.014084507042253521
+refactored,simple,gpt,python:S1192,String literals should not be duplicated,1,0.014084507042253521
+refactored,simple,gpt,python:S1481,Unused local variables should be removed,1,0.014084507042253521
+refactored,simple,gpt,python:S5886,Function return types should be consistent with their type hint,1,0.014084507042253521
+refactored,simple,gpt,python:S6353,Regular expression quantifiers and character classes should be used concisely,1,0.014084507042253521
+refactored,simple,gpt,python:S7494,Comprehensions should be used instead of constructors around generator expressions,1,0.014084507042253521
+refactored,simple,open,python:S117,Local variable and function parameter names should comply with a naming convention,11,0.3548387096774194
+refactored,simple,open,python:S100,Method names should comply with a naming convention,5,0.16129032258064516
+refactored,simple,open,python:S6546,"Union type expressions should be preferred over ""typing.Union"" in type hints",3,0.0967741935483871
+refactored,simple,open,python:S1186,Functions and methods should not be empty,2,0.06451612903225806
+refactored,simple,open,python:S3776,Cognitive Complexity of functions should not be too high,2,0.06451612903225806
+refactored,simple,open,python:S9154,"Nested ""with"" statements should be combined",2,0.06451612903225806
+refactored,simple,open,python:S116,Field names should comply with a naming convention,1,0.03225806451612903
+refactored,simple,open,python:S125,Sections of code should not be commented out,1,0.03225806451612903
+refactored,simple,open,python:S1845,Methods and field names should not differ only by capitalization,1,0.03225806451612903
+refactored,simple,open,python:S5886,Function return types should be consistent with their type hint,1,0.03225806451612903
+refactored,simple,open,python:S6353,Regular expression quantifiers and character classes should be used concisely,1,0.03225806451612903
+refactored,simple,open,python:S8786,Regular expressions should not cause non-linear backtracking,1,0.03225806451612903
+reference,none,human,python:S117,Local variable and function parameter names should comply with a naming convention,19,0.1919191919191919
+reference,none,human,python:S5754,"""SystemExit"" should be re-raised",17,0.1717171717171717
+reference,none,human,python:S3776,Cognitive Complexity of functions should not be too high,9,0.09090909090909091
+reference,none,human,python:S1186,Functions and methods should not be empty,8,0.08080808080808081
+reference,none,human,python:S6660,"""isinstance()"" should be preferred to direct type comparisons",8,0.08080808080808081
+reference,none,human,python:S100,Method names should comply with a naming convention,6,0.06060606060606061
+reference,none,human,python:S5886,Function return types should be consistent with their type hint,5,0.050505050505050504
+reference,none,human,python:S116,Field names should comply with a naming convention,4,0.04040404040404041
+reference,none,human,python:S1192,String literals should not be duplicated,4,0.04040404040404041
+reference,none,human,python:S5806,Builtins should not be shadowed by local variables,4,0.04040404040404041
+reference,none,human,python:S1066,"Mergeable ""if"" statements should be combined",3,0.030303030303030304
+reference,none,human,python:S1481,Unused local variables should be removed,3,0.030303030303030304
+reference,none,human,python:S112,"""Exception"" and ""BaseException"" should not be raised",2,0.020202020202020204
+reference,none,human,python:S9409,"""list.extend()"" should be used instead of a for-loop with ""append()""",2,0.020202020202020204
+reference,none,human,python:S108,Nested blocks of code should not be left empty,1,0.010101010101010102
+reference,none,human,python:S125,Sections of code should not be commented out,1,0.010101010101010102
+reference,none,human,python:S1871,Two branches in a conditional structure should not have exactly the same implementation,1,0.010101010101010102
+reference,none,human,python:S6035,Single-character alternations in regular expressions should be replaced with character classes,1,0.010101010101010102
+reference,none,human,python:S6659,'startswith' or 'endswith' methods should be used instead of string slicing in condition expressions,1,0.010101010101010102

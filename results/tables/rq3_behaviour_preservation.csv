@@ -1,0 +1,4 @@
+prompt,model,pairs,passing_before,preserved,broken,fixed,preservation_rate
+simple,gemini,95.0,42.0,39.0,3.0,0.0,0.9285714285714286
+simple,gpt,95.0,48.0,42.0,6.0,0.0,0.875
+simple,open,87.0,44.0,44.0,0.0,2.0,1.0
