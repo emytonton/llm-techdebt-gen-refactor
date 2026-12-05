@@ -1,0 +1,141 @@
+```python
+class NumberWordFormatter:
+    """
+    Provides functionality to convert numbers into their corresponding English word representation,
+    including handling integer and decimal parts, and incorporating appropriate connectors and units.
+    """
+
+    NUMBER = ["", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"]
+    NUMBER_TEEN = [
+        "TEN", "ELEVEN", "TWELVE", "THIRTEEN", "FOURTEEN", 
+        "FIFTEEN", "SIXTEEN", "SEVENTEEN", "EIGHTEEN", "NINETEEN"
+    ]
+    NUMBER_TEN = ["TEN", "TWENTY", "THIRTY", "FORTY", "FIFTY", "SIXTY", "SEVENTY", "EIGHTY", "NINETY"]
+    NUMBER_MORE = ["", "THOUSAND", "MILLION", "BILLION"]
+    NUMBER_SUFFIX = ["k", "w", "", "m", "", "", "b", "", "", "t", "", "", "p", "", "", "e"]
+
+    def __init__(self):
+        """
+        Initialize NumberWordFormatter object.
+        """
+        pass
+
+    def format(self, x):
+        """
+        Converts a number into words format
+        :param x: int or float, the number to be converted into words format
+        :return: str, the number in words format
+        >>> formatter = NumberWordFormatter()
+        >>> formatter.format(123456)
+        "ONE HUNDRED AND TWENTY THREE THOUSAND FOUR HUNDRED AND FIFTY SIX ONLY"
+        """
+        return self.format_string(str(x))
+
+    def format_string(self, x):
+        """
+        Converts a string representation of a number into words format
+        :param x: str, the string representation of a number
+        :return: str, the number in words format
+        >>> formatter = NumberWordFormatter()
+        >>> formatter.format_string("123456")
+        "ONE HUNDRED AND TWENTY THREE THOUSAND FOUR HUNDRED AND FIFTY SIX ONLY"
+        """
+        if '.' in x:
+            integer_part, decimal_part = x.split('.', 1)
+        else:
+            integer_part, decimal_part = x, ""
+
+        integer_str = self._format_integer_part(integer_part)
+
+        if decimal_part:
+            decimal_words = [
+                self.NUMBER[int(digit)] if digit != '0' else "ZERO" 
+                for digit in decimal_part
+            ]
+            return f"{integer_str} AND {' '.join(decimal_words)} ONLY"
+
+        return f"{integer_str} ONLY"
+
+    def _format_integer_part(self, integer_part: str) -> str:
+        """
+        Helper method to format the integer part of a number string.
+        """
+        integer_part = integer_part.lstrip('0')
+        if not integer_part:
+            return "ZERO"
+
+        # Group by 3 digits from right
+        groups = []
+        while integer_part:
+            groups.append(integer_part[-3:])
+            integer_part = integer_part[:-3]
+
+        parts = []
+        for i, group in enumerate(groups):
+            group_str = self.trans_three(group.zfill(3))
+            if group_str:
+                more = self.parse_more(i)
+                parts.append(f"{group_str} {more}".strip() if more else group_str)
+
+        return " ".join(reversed(parts))
+
+    def trans_two(self, s):
+        """
+        Converts a two-digit number into words format
+        :param s: str, the two-digit number
+        :return: str, the number in words format
+        >>> formatter = NumberWordFormatter()
+        >>> formatter.trans_two("23")
+        "TWENTY THREE"
+        """
+        val = int(s)
+        if val == 0:
+            return ""
+        if val < 10:
+            return self.NUMBER[val]
+        if val < 20:
+            return self.NUMBER_TEEN[val - 10]
+
+        tens, units = divmod(val, 10)
+        tens_str = self.NUMBER_TEN[tens - 1]
+        return f"{tens_str} {self.NUMBER[units]}" if units else tens_str
+
+    def trans_three(self, s):
+        """
+        Converts a three-digit number into words format
+        :param s: str, the three-digit number
+        :return: str, the number in words format
+        >>> formatter = NumberWordFormatter()
+        >>> formatter.trans_three("123")
+        "ONE HUNDRED AND TWENTY THREE"
+        """
+        val = int(s)
+        if val == 0:
+            return ""
+
+        hundreds = int(s[0])
+        rest_str = self.trans_two(s[1:])
+
+        res = []
+        if hundreds > 0:
+            res.append(f"{self.NUMBER[hundreds]} HUNDRED")
+
+        if rest_str:
+            if hundreds > 0:
+                res.append(f"AND {rest_str}")
+            else:
+                res.append(rest_str)
+
+        return " ".join(res)
+
+    def parse_more(self, i):
+        """
+        Parses the thousand/million/billion suffix based on the index
+        :param i: int, the index representing the magnitude (thousand, million, billion)
+        :return: str, the corresponding suffix for the magnitude
+        >>> formatter = NumberWordFormatter()
+        >>> formatter.parse_more(1)
+        "THOUSAND"
+        """
+        return self.NUMBER_MORE[i] if 0 <= i < len(self.NUMBER_MORE) else ""
+```
