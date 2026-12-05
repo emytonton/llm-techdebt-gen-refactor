@@ -148,4 +148,4 @@ python scripts/plots.py
 
 ## Licença
 
-O dataset ClassEval pertence aos seus autores e segue a licença do repositório original.
+O código e os resultados deste repositório estão sob a licença MIT (veja `LICENSE`). O dataset ClassEval pertence aos seus autores e segue a licença do repositório original.
